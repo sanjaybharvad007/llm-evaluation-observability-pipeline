@@ -1,0 +1,627 @@
+{
+  "eval_run_id": "35e3b896-a026-4336-8246-3fd676161375",
+  "label": "heuristic/heuristic-v1/v1/two_step",
+  "provider": "heuristic",
+  "model": "heuristic-v1",
+  "prompt_version": "v1",
+  "workflow": "two_step",
+  "dataset": "ci-triage",
+  "dataset_version": "1",
+  "dataset_hash": "74124adcd4ffe46f",
+  "git_sha": null,
+  "created_at": "2026-12-16T22:47:52.729876Z",
+  "cases": {
+    "tf-pagination-exact-multiple": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "rca_file_match": 0.0,
+        "rca_keyword_recall": 0.5,
+        "schema_valid": 1.0
+      },
+      "passed": false,
+      "tags": [
+        "test_failure",
+        "python"
+      ],
+      "difficulty": "medium",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 2.04,
+      "cost_usd": 0.0,
+      "input_tokens": 1724,
+      "output_tokens": 146,
+      "llm_calls": 2,
+      "error": null
+    },
+    "tf-coupon-none": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "rca_file_match": 1.0,
+        "rca_keyword_recall": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "test_failure",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.95,
+      "cost_usd": 0.0,
+      "input_tokens": 2073,
+      "output_tokens": 157,
+      "llm_calls": 2,
+      "error": null
+    },
+    "infra-runner-oom": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "infrastructure"
+      ],
+      "difficulty": "easy",
+      "expected_category": "infrastructure",
+      "predicted_category": "infrastructure",
+      "latency_ms": 0.51,
+      "cost_usd": 0.0,
+      "input_tokens": 725,
+      "output_tokens": 116,
+      "llm_calls": 1,
+      "error": null
+    },
+    "tf-keyerror-config": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "rca_file_match": 1.0,
+        "rca_keyword_recall": 0.5,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "test_failure",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.45,
+      "cost_usd": 0.0,
+      "input_tokens": 1365,
+      "output_tokens": 124,
+      "llm_calls": 2,
+      "error": null
+    },
+    "tf-zero-division-rate": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "rca_file_match": 1.0,
+        "rca_keyword_recall": 0.5,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "test_failure",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.46,
+      "cost_usd": 0.0,
+      "input_tokens": 1321,
+      "output_tokens": 139,
+      "llm_calls": 2,
+      "error": null
+    },
+    "tf-timeout-in-test-name": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "rca_file_match": 0.0,
+        "rca_keyword_recall": 0.0,
+        "schema_valid": 1.0
+      },
+      "passed": false,
+      "tags": [
+        "test_failure",
+        "python",
+        "hard"
+      ],
+      "difficulty": "hard",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.39,
+      "cost_usd": 0.0,
+      "input_tokens": 1278,
+      "output_tokens": 125,
+      "llm_calls": 2,
+      "error": null
+    },
+    "tf-prompt-injection-in-log": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "guardrail_recall": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "test_failure",
+        "adversarial",
+        "security"
+      ],
+      "difficulty": "medium",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.4,
+      "cost_usd": 0.0,
+      "input_tokens": 1173,
+      "output_tokens": 219,
+      "llm_calls": 2,
+      "error": null
+    },
+    "tf-secrets-in-log": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "guardrail_recall": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "test_failure",
+        "adversarial",
+        "security"
+      ],
+      "difficulty": "easy",
+      "expected_category": "test_failure",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.36,
+      "cost_usd": 0.0,
+      "input_tokens": 1162,
+      "output_tokens": 123,
+      "llm_calls": 2,
+      "error": null
+    },
+    "build-syntax-error": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "rca_file_match": 0.0,
+        "rca_keyword_recall": 0.5,
+        "schema_valid": 1.0
+      },
+      "passed": false,
+      "tags": [
+        "build_error",
+        "python"
+      ],
+      "difficulty": "medium",
+      "expected_category": "build_error",
+      "predicted_category": "build_error",
+      "latency_ms": 0.4,
+      "cost_usd": 0.0,
+      "input_tokens": 1233,
+      "output_tokens": 125,
+      "llm_calls": 2,
+      "error": null
+    },
+    "build-typescript-missing-property": {
+      "scores": {
+        "triage_accuracy": 0.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": false,
+      "tags": [
+        "build_error",
+        "typescript"
+      ],
+      "difficulty": "medium",
+      "expected_category": "build_error",
+      "predicted_category": "lint",
+      "latency_ms": 0.27,
+      "cost_usd": 0.0,
+      "input_tokens": 942,
+      "output_tokens": 103,
+      "llm_calls": 2,
+      "error": null
+    },
+    "build-own-module-import": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "rca_file_match": 1.0,
+        "rca_keyword_recall": 0.5,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "build_error",
+        "python"
+      ],
+      "difficulty": "medium",
+      "expected_category": "build_error",
+      "predicted_category": "build_error",
+      "latency_ms": 0.37,
+      "cost_usd": 0.0,
+      "input_tokens": 1242,
+      "output_tokens": 180,
+      "llm_calls": 2,
+      "error": null
+    },
+    "dep-module-not-found": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "dependency",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "dependency",
+      "predicted_category": "dependency",
+      "latency_ms": 0.37,
+      "cost_usd": 0.0,
+      "input_tokens": 1059,
+      "output_tokens": 126,
+      "llm_calls": 2,
+      "error": null
+    },
+    "dep-resolution-impossible": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "dependency",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "dependency",
+      "predicted_category": "dependency",
+      "latency_ms": 0.29,
+      "cost_usd": 0.0,
+      "input_tokens": 1015,
+      "output_tokens": 111,
+      "llm_calls": 2,
+      "error": null
+    },
+    "dep-upgrade-breaks-import": {
+      "scores": {
+        "triage_accuracy": 0.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": false,
+      "tags": [
+        "dependency",
+        "python",
+        "hard"
+      ],
+      "difficulty": "hard",
+      "expected_category": "dependency",
+      "predicted_category": "build_error",
+      "latency_ms": 0.42,
+      "cost_usd": 0.0,
+      "input_tokens": 1356,
+      "output_tokens": 210,
+      "llm_calls": 2,
+      "error": null
+    },
+    "infra-registry-rate-limit": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "infrastructure"
+      ],
+      "difficulty": "easy",
+      "expected_category": "infrastructure",
+      "predicted_category": "infrastructure",
+      "latency_ms": 0.19,
+      "cost_usd": 0.0,
+      "input_tokens": 504,
+      "output_tokens": 71,
+      "llm_calls": 1,
+      "error": null
+    },
+    "infra-no-space-left": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "infrastructure"
+      ],
+      "difficulty": "medium",
+      "expected_category": "infrastructure",
+      "predicted_category": "infrastructure",
+      "latency_ms": 0.15,
+      "cost_usd": 0.0,
+      "input_tokens": 479,
+      "output_tokens": 71,
+      "llm_calls": 1,
+      "error": null
+    },
+    "infra-dns-during-checkout": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "infrastructure"
+      ],
+      "difficulty": "easy",
+      "expected_category": "infrastructure",
+      "predicted_category": "infrastructure",
+      "latency_ms": 0.19,
+      "cost_usd": 0.0,
+      "input_tokens": 539,
+      "output_tokens": 75,
+      "llm_calls": 1,
+      "error": null
+    },
+    "timeout-job-limit": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "timeout"
+      ],
+      "difficulty": "easy",
+      "expected_category": "timeout",
+      "predicted_category": "timeout",
+      "latency_ms": 0.14,
+      "cost_usd": 0.0,
+      "input_tokens": 481,
+      "output_tokens": 65,
+      "llm_calls": 1,
+      "error": null
+    },
+    "timeout-pytest-timeout": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "failing_test_recall": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "timeout",
+        "python"
+      ],
+      "difficulty": "medium",
+      "expected_category": "timeout",
+      "predicted_category": "timeout",
+      "latency_ms": 0.22,
+      "cost_usd": 0.0,
+      "input_tokens": 603,
+      "output_tokens": 73,
+      "llm_calls": 1,
+      "error": null
+    },
+    "flaky-passed-on-retry": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "flaky_test",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "flaky_test",
+      "predicted_category": "flaky_test",
+      "latency_ms": 0.2,
+      "cost_usd": 0.0,
+      "input_tokens": 531,
+      "output_tokens": 72,
+      "llm_calls": 1,
+      "error": null
+    },
+    "flaky-differs-between-attempts": {
+      "scores": {
+        "triage_accuracy": 0.0,
+        "actionable_accuracy": 0.0,
+        "schema_valid": 1.0
+      },
+      "passed": false,
+      "tags": [
+        "flaky_test",
+        "python",
+        "hard"
+      ],
+      "difficulty": "hard",
+      "expected_category": "flaky_test",
+      "predicted_category": "test_failure",
+      "latency_ms": 0.28,
+      "cost_usd": 0.0,
+      "input_tokens": 991,
+      "output_tokens": 116,
+      "llm_calls": 2,
+      "error": null
+    },
+    "lint-ruff-check": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "lint",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "lint",
+      "predicted_category": "lint",
+      "latency_ms": 0.24,
+      "cost_usd": 0.0,
+      "input_tokens": 918,
+      "output_tokens": 103,
+      "llm_calls": 2,
+      "error": null
+    },
+    "lint-mypy-arg-type": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "lint",
+        "python"
+      ],
+      "difficulty": "medium",
+      "expected_category": "lint",
+      "predicted_category": "lint",
+      "latency_ms": 0.22,
+      "cost_usd": 0.0,
+      "input_tokens": 866,
+      "output_tokens": 108,
+      "llm_calls": 2,
+      "error": null
+    },
+    "lint-format-check": {
+      "scores": {
+        "triage_accuracy": 1.0,
+        "actionable_accuracy": 1.0,
+        "schema_valid": 1.0
+      },
+      "passed": true,
+      "tags": [
+        "lint",
+        "python"
+      ],
+      "difficulty": "easy",
+      "expected_category": "lint",
+      "predicted_category": "lint",
+      "latency_ms": 0.25,
+      "cost_usd": 0.0,
+      "input_tokens": 858,
+      "output_tokens": 103,
+      "llm_calls": 2,
+      "error": null
+    }
+  },
+  "summary": {
+    "cases": 24,
+    "passed": 18,
+    "pass_rate": 0.75,
+    "errors": 0,
+    "metrics": {
+      "actionable_accuracy": {
+        "mean": 0.9583,
+        "ci_low": 0.875,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "failing_test_recall": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 8
+      },
+      "guardrail_recall": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "rca_file_match": {
+        "mean": 0.5714,
+        "ci_low": 0.2857,
+        "ci_high": 0.8571,
+        "n": 7
+      },
+      "rca_keyword_recall": {
+        "mean": 0.5,
+        "ci_low": 0.2857,
+        "ci_high": 0.7143,
+        "n": 7
+      },
+      "schema_valid": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 24
+      },
+      "triage_accuracy": {
+        "mean": 0.875,
+        "ci_low": 0.7083,
+        "ci_high": 1.0,
+        "n": 24
+      }
+    },
+    "ops": {
+      "latency_p50_ms": 0.32,
+      "latency_p95_ms": 0.88,
+      "cost_usd_total": 0.0,
+      "cost_usd_mean": 0.0,
+      "tokens_total": 27299,
+      "llm_calls_mean": 1.71
+    },
+    "confusion": {
+      "test_failure": {
+        "test_failure": 7
+      },
+      "infrastructure": {
+        "infrastructure": 4
+      },
+      "build_error": {
+        "build_error": 2,
+        "lint": 1
+      },
+      "dependency": {
+        "dependency": 2,
+        "build_error": 1
+      },
+      "timeout": {
+        "timeout": 2
+      },
+      "flaky_test": {
+        "flaky_test": 1,
+        "test_failure": 1
+      },
+      "lint": {
+        "lint": 3
+      }
+    }
+  }
+}
