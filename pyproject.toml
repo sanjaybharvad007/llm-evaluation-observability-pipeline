@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-evals"
+version = "0.1.0"
+description = "LLM evaluation and observability pipeline: curated datasets, automated scorers, regression gates, and PostgreSQL-backed reporting."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.1",
+  "alembic>=1.13",
+  "typer>=0.12",
+  "rich>=13",
+  "structlog>=24.1",
+  "opentelemetry-api>=1.24",
+  "opentelemetry-sdk>=1.24",
+  "defusedxml>=0.7",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.50"]
+otlp = ["opentelemetry-exporter-otlp-proto-http>=1.24"]
+dashboard = ["streamlit>=1.50", "pandas>=2"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5", "mypy>=1.10", "types-PyYAML", "pre-commit"]
+all = ["llm-evals[anthropic,openai,otlp,dashboard,dev]"]
+
+[project.scripts]
+llm-evals = "llm_evals.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["src/llm_evals/db/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008", "E501"]  # B008: Typer defaults by design; E501: the formatter owns line length
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/llm_evals"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+exclude = ["migrations/", "dashboard\\.py"]
