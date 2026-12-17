@@ -1,0 +1,27 @@
+# USD per million tokens. First matching pattern wins (fnmatch globs).
+#
+# IMPORTANT: the vendor rates below are ILLUSTRATIVE placeholders. Prices change;
+# copy the current numbers from your provider's pricing page before trusting any
+# cost figure. Models with no matching rate are costed at $0 and reported as
+# "unpriced" so the gap is visible rather than silent.
+rates:
+  # Offline providers
+  - match: "heuristic-*"
+    input_per_mtok: 0
+    output_per_mtok: 0
+  # Replayed responses use a simulated rate so cost tracking has something to
+  # show in demos. These are not real charges.
+  - match: "replay*"
+    input_per_mtok: 3.00
+    output_per_mtok: 15.00
+
+  # --- placeholders: verify before use ---
+  - match: "claude-haiku-*"
+    input_per_mtok: 1.00
+    output_per_mtok: 5.00
+  - match: "claude-sonnet-*"
+    input_per_mtok: 3.00
+    output_per_mtok: 15.00
+  - match: "claude-opus-*"
+    input_per_mtok: 5.00
+    output_per_mtok: 25.00
