@@ -1,0 +1,36 @@
+name: eval-gate
+
+# Any change to prompts, models, the workflow or the dataset must not make the
+# pipeline measurably worse than the committed baseline.
+on:
+  pull_request:
+    paths:
+      - "src/llm_evals/**"
+      - "datasets/**"
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - run: llm-evals validate datasets/ci-triage-v1.yaml
+
+      # Offline and free: the rule-based provider. To gate a real model instead, set
+      # --provider/--model here, add the API key as a secret, and commit that model's baseline.
+      - name: Run evals
+        run: >
+          llm-evals run --dataset datasets/ci-triage-v1.yaml --provider heuristic
+          --no-db --export reports/candidate.json --report reports/eval.md
+
+      - name: Compare with baseline
+        run: >
+          llm-evals compare --candidate reports/candidate.json
+          --baseline datasets/baselines/ci-triage-v1.heuristic-v1.two_step.json
+          --report reports/gate.md
+
+      - name: Publish reports
+        if: always()
+        run: cat reports/eval.md reports/gate.md >> "$GITHUB_STEP_SUMMARY"
