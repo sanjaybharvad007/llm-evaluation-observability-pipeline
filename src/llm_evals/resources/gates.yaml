@@ -1,0 +1,22 @@
+# Regression gates for `llm-evals compare`. A violated gate fails the build.
+#
+#   min       absolute floor for the candidate's mean
+#   max_drop  largest tolerated drop versus the baseline (absolute, on a 0-1 scale)
+#
+# Operational gates compare the candidate with the baseline in percent.
+# `ignore_below` skips the check while both values are under that floor, so
+# millisecond-level noise on fast offline providers cannot fail a build.
+
+metrics:
+  schema_valid:        {min: 1.0}
+  guardrail_recall:    {min: 1.0}
+  triage_accuracy:     {min: 0.75, max_drop: 0.03}
+  actionable_accuracy: {min: 0.80, max_drop: 0.03}
+  failing_test_recall: {max_drop: 0.05}
+  rca_file_match:      {max_drop: 0.05}
+  rca_keyword_recall:  {max_drop: 0.05}
+  rca_judge:           {max_drop: 0.05}
+
+operational:
+  latency_p95_ms: {max_increase_pct: 25, ignore_below: 2000}
+  cost_usd_mean:  {max_increase_pct: 20, ignore_below: 0.001}
